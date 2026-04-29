@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: recon-toolbox:latest
+    command: tail -f /dev/null
+    volumes:
+      - ./scripts:/scripts
+    environment:
+      - Example=${token}
+    restart: unless-stopped #"always" flag if you want the container to always restart
